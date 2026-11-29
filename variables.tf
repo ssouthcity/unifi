@@ -20,3 +20,24 @@ variable "dynamic_dns_cloudflare_api_token" {
   EOT
   sensitive   = true
 }
+
+variable "wlan_home_passphrase" {
+  type        = string
+  description = "Passphrase for the home wifi"
+  sensitive   = true
+  ephemeral   = true
+}
+
+variable "wlan_iot_passphrase" {
+  type        = string
+  description = "Passphrase for the iot wifi"
+  sensitive   = true
+  ephemeral   = true
+}
+
+variable "wlan_guest_passphrase" {
+  type        = string
+  description = "Passphrase for the guest wifi"
+  sensitive   = true
+  ephemeral   = true
+}
