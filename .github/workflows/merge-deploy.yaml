@@ -36,6 +36,8 @@ jobs:
       UNIFI_API_KEY: ${{ secrets.UNIFI_API_KEY }}
       UNIFI_CLOUD_CONNECTOR: ${{ secrets.UNIFI_CLOUD_CONNECTOR }}
       TF_VAR_homelab_wireguard_private_key: ${{ secrets.TF_VAR_homelab_wireguard_private_key }}
+      TF_VAR_dynamic_dns_cloudflare_zone: ${{ secrets.TF_VAR_dynamic_dns_cloudflare_zone }}
+      TF_VAR_dynamic_dns_cloudflare_api_token: ${{ secrets.TF_VAR_dynamic_dns_cloudflare_api_token }}
     defaults:
       run:
         shell: "nix develop --impure -c bash -e {0}"
