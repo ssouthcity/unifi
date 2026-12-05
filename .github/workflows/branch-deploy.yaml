@@ -27,6 +27,9 @@ jobs:
       TF_VAR_homelab_wireguard_private_key: ${{ secrets.TF_VAR_homelab_wireguard_private_key }}
       TF_VAR_dynamic_dns_cloudflare_zone: ${{ secrets.TF_VAR_dynamic_dns_cloudflare_zone }}
       TF_VAR_dynamic_dns_cloudflare_api_token: ${{ secrets.TF_VAR_dynamic_dns_cloudflare_api_token }}
+      TF_VAR_wlan_home_passphrase: ${{ secrets.TF_VAR_wlan_home_passphrase }}
+      TF_VAR_wlan_iot_passphrase: ${{ secrets.TF_VAR_wlan_iot_passphrase }}
+      TF_VAR_wlan_guest_passphrase: ${{ secrets.TF_VAR_wlan_guest_passphrase }}
     defaults:
       run:
         shell: "nix develop --impure -c bash -e {0}"
