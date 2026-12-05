@@ -13,7 +13,7 @@ resource "unifi_wlan" "home" {
   passphrase_wo         = var.wlan_home_passphrase
   passphrase_wo_version = 1
 
-  network_id = unifi_network.home.id
+  network_id    = unifi_network.home.id
   user_group_id = data.unifi_client_qos_rate.default.id
   ap_group = {
     ids = [data.unifi_ap_group.all_aps.id]
@@ -32,7 +32,7 @@ resource "unifi_wlan" "iot" {
   passphrase_wo         = var.wlan_iot_passphrase
   passphrase_wo_version = 1
 
-  network_id = unifi_network.iot.id
+  network_id    = unifi_network.iot.id
   user_group_id = data.unifi_client_qos_rate.default.id
   ap_group = {
     ids = [data.unifi_ap_group.all_aps.id]
