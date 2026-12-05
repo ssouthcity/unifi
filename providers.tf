@@ -1,1 +1,3 @@
-provider "unifi" {}
+provider "unifi" {
+  cloud_connector = true
+}

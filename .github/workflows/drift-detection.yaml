@@ -15,18 +15,6 @@ jobs:
     environment:
       name: prod
       deployment: false
-    env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_ENDPOINT_URL_S3: ${{ secrets.AWS_ENDPOINT_URL_S3 }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      UNIFI_API_KEY: ${{ secrets.UNIFI_API_KEY }}
-      UNIFI_CLOUD_CONNECTOR: ${{ secrets.UNIFI_CLOUD_CONNECTOR }}
-      TF_VAR_homelab_wireguard_private_key: ${{ secrets.TF_VAR_homelab_wireguard_private_key }}
-      TF_VAR_dynamic_dns_cloudflare_zone: ${{ secrets.TF_VAR_dynamic_dns_cloudflare_zone }}
-      TF_VAR_dynamic_dns_cloudflare_api_token: ${{ secrets.TF_VAR_dynamic_dns_cloudflare_api_token }}
-      TF_VAR_wlan_home_passphrase: ${{ secrets.TF_VAR_wlan_home_passphrase }}
-      TF_VAR_wlan_iot_passphrase: ${{ secrets.TF_VAR_wlan_iot_passphrase }}
-      TF_VAR_wlan_guest_passphrase: ${{ secrets.TF_VAR_wlan_guest_passphrase }}
     defaults:
       run:
         shell: "nix develop --impure -c bash -e {0}"
@@ -40,6 +28,24 @@ jobs:
         uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - if: ${{ steps.branch-deploy.outputs.continue == 'true' }}
+        name: Load Secrets
+        uses: protonpass/pass-cli-load-secret-action@be14c10cac6d490da3b975dd33fc5ff55a5c5e7b # v1.1.0
+        with:
+          export-env: "true"
+        env:
+          PROTON_PASS_PERSONAL_ACCESS_TOKEN: ${{ secrets.PROTON_PASS_PERSONAL_ACCESS_TOKEN }}
+          AWS_ACCESS_KEY_ID: "pass://Unifi/State Storage/AWS_ACCESS_KEY_ID"
+          AWS_SECRET_ACCESS_KEY: "pass://Unifi/State Storage/AWS_SECRET_ACCESS_KEY"
+          AWS_ENDPOINT_URL_S3: "pass://Unifi/State Storage/AWS_ENDPOINT_URL_S3"
+          UNIFI_API_KEY: "pass://Unifi/Unifi API/API Key"
+          TF_VAR_dynamic_dns_cloudflare_zone: "pass://Unifi/Cloudflare Dynamic DNS/Zone"
+          TF_VAR_dynamic_dns_cloudflare_api_token: "pass://Unifi/Cloudflare Dynamic DNS/API Token"
+          TF_VAR_homelab_wireguard_private_key: "pass://Unifi/Homelab Wireguard/PrivateKey"
+          TF_VAR_wlan_home_passphrase: "pass://Unifi/Conflux/Password"
+          TF_VAR_wlan_iot_passphrase: "pass://Unifi/Conflux - IoT/Password"
+          TF_VAR_wlan_guest_passphrase: "pass://Unifi/Conflux - Guest/Password"
 
       - name: Tofu Init
         run: |
