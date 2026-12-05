@@ -53,7 +53,7 @@ jobs:
 
       - if: ${{ steps.branch-deploy.outputs.continue == 'true' }}
         name: Load Secrets
-        uses: protonpass/pass-cli-load-secret-action@be14c10cac6d490da3b975dd33fc5ff55a5c5e7b # v1.1.0
+        uses: protonpass/load-secret-action@be14c10cac6d490da3b975dd33fc5ff55a5c5e7b # v1.1.0
         with:
           export-env: "true"
         env:
