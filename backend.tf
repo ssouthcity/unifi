@@ -1,8 +1,13 @@
 terraform {
   backend "s3" {
-    bucket                      = "unifi-tfstate"
+    bucket                      = "unifi"
     key                         = "tofu.tfstate"
-    region                      = "auto"
+    region                      = "eu-central-1"
+
+    endpoints = {
+      s3 = "https://s3.southcity.dev"
+    }
+
     skip_credentials_validation = true
     skip_metadata_api_check     = true
     skip_region_validation      = true
